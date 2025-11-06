@@ -7,16 +7,6 @@ function getComputerChoice() {
     return computerChoice;
 }
 
-function getHumanChoice() {
-    let humanChoice = prompt("Enter rock, paper, or scissors:");
-    humanChoice = humanChoice.toLowerCase();
-    if (humanChoice !== "rock" && humanChoice !== "paper" && humanChoice !== "scissors") {
-        alert("Invalid choice, please try again.");
-        return getHumanChoice();
-    }
-    return humanChoice;
-}
-
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == computerChoice) {
         return "It's a tie!";
@@ -31,19 +21,37 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-for(let i = 0; i < 5; i++)
-{
-    let humanChoice = getHumanChoice();
-    let computerChoice = getComputerChoice();
-    let result = playRound(humanChoice, computerChoice);
-    alert(result + "\nScore - You: " + humanScore + " Computer: " + computerScore);
-}
-if(humanScore > computerScore) {
-    alert("You won " + humanScore + " to " + computerScore + "!");
-}
-else if(computerScore > humanScore) {
-    alert("You lost " + computerScore + " to " + humanScore + ".");
-}
-else {
-    alert("You tied with a score of" + humanScore + "!");
-}
+const buttons = document.querySelectorAll("button");
+const results = document.createElement("div");
+results.classList.add("results");
+const result = document.createElement("h1")
+const hScore = document.createElement("p");
+const cScore = document.createElement("p");
+
+buttons.forEach(button => {
+    button.addEventListener('click', (e) =>{
+        e.preventDefault();
+        let humanChoice = button.textContent;
+        let computerChoice = getComputerChoice();
+        result.textContent = playRound(humanChoice, computerChoice);
+        if(humanScore == 5){
+            alert("You win! Game over");
+            humanScore = 0;
+            computerScore = 0;
+        }
+        else if(computerScore == 5){
+            alert("You lose! Game over");
+            humanScore = 0;
+            computerScore = 0;
+        }
+        hScore.textContent = humanScore;
+        cScore.textContent = computerScore;
+    });
+});
+
+
+
+results.appendChild(result);
+results.appendChild(hScore);
+results.appendChild(cScore);
+document.body.appendChild(results);
